@@ -174,19 +174,9 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
 
         {/* Price + Add to Cart */}
-        <div
-          style={{
-            marginTop: "auto",
-            paddingTop: 10,
-            borderTop: "1px solid var(--border)",
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "space-between",
-            gap: 8,
-          }}
-        >
-          <div>
-            <div style={{ fontSize: 16.5, fontWeight: 700, color: "var(--graphite)", lineHeight: 1.1 }}>
+        <div className="product-card-footer">
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: "var(--graphite)", lineHeight: 1.1 }}>
               {formatMnt(pricing.currentPrice)}
             </div>
             {pricing.originalPrice !== null && (
@@ -207,19 +197,7 @@ export function ProductCard({ product }: { product: Product }) {
             type="button"
             disabled={pricing.currentPrice === null}
             onClick={() => addToCart(product, 1)}
-            style={{
-              minHeight: 36,
-              padding: "0 12px",
-              background: "var(--graphite)",
-              color: "#FFFFFF",
-              border: "none",
-              fontSize: 11.5,
-              fontWeight: 700,
-              letterSpacing: "0.04em",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 5,
-            }}
+            className="product-card-btn"
           >
             <ShoppingCart size={13} /> Сагс
           </button>

@@ -733,7 +733,7 @@ export default function HomePage() {
               МЭДЭЭ, ТЕХНИКИЙН ЗӨВЛӨГӨӨ БА АЛБАН ЁСНЫ СУВГУУД
             </h2>
           </div>
-          <div style={{ display: "flex", gap: 10 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
             <a
               href={catalog.shop.facebookUrl}
               target="_blank"
@@ -816,7 +816,7 @@ export default function HomePage() {
             gap: 16,
           }}
         >
-          <div style={{ display: "flex", gap: 10 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
             <Truck size={18} color="var(--accent)" style={{ flexShrink: 0, marginTop: 2 }} />
             <div style={{ fontSize: 12.5 }}>
               <strong>УБ Хүргэлт (09:00–16:00)</strong>
@@ -825,7 +825,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          <div style={{ display: "flex", gap: 10 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
             <CheckCircle2 size={18} color="var(--accent)" style={{ flexShrink: 0, marginTop: 2 }} />
             <div style={{ fontSize: 12.5 }}>
               <strong>100% Төлбөрөөр баталгаажна</strong>
@@ -834,7 +834,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          <div style={{ display: "flex", gap: 10 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
             <ShieldCheck size={18} color="var(--accent)" style={{ flexShrink: 0, marginTop: 2 }} />
             <div style={{ fontSize: 12.5 }}>
               <strong>7 хоногийн солилцоо</strong>

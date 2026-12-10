@@ -56,7 +56,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
   };
 
   return (
-    <div style={{ display: "grid", gap: 36 }}>
+    <div style={{ display: "grid", gap: 36, minWidth: 0 }}>
       {/* TOP SPLIT: GALLERY + TECHNICAL PURCHASE BOX */}
       <div
         className="pdp-grid"
@@ -65,10 +65,11 @@ export function ProductDetailClient({ product }: { product: Product }) {
           gridTemplateColumns: "minmax(0, 1.05fr) minmax(0, 0.95fr)",
           gap: 36,
           alignItems: "start",
+          minWidth: 0,
         }}
       >
         {/* LEFT: Image Gallery */}
-        <div style={{ display: "grid", gap: 12 }}>
+        <div style={{ display: "grid", gap: 12, minWidth: 0 }}>
           <div
             onClick={() => selectedImage && setZoomed((z) => !z)}
             style={{
@@ -150,16 +151,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
         </div>
 
         {/* RIGHT: Technical Purchase Panel */}
-        <div
-          style={{
-            background: "var(--surface)",
-            border: "1px solid var(--border)",
-            padding: 26,
-            display: "flex",
-            flexDirection: "column",
-            gap: 16,
-          }}
-        >
+        <div className="pdp-panel">
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
             {product.brand && (
               <span
@@ -339,7 +331,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
             <button
               type="button"
               className="btn btn-primary"
-              style={{ flex: 1, minWidth: 180, minHeight: 46 }}
+              style={{ flex: "1 1 150px", minWidth: 0, minHeight: 46 }}
               onClick={() => addToCart(product, quantity, selectedVariant)}
             >
               <ShoppingCart size={16} /> Сагсанд нэмэх
@@ -369,10 +361,10 @@ export function ProductDetailClient({ product }: { product: Product }) {
           </div>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-            <a href={`tel:${catalog.shop.phone}`} className="btn btn-dark" style={{ flex: 1 }}>
+            <a href={`tel:${catalog.shop.phone}`} className="btn btn-dark" style={{ flex: "1 1 200px", minWidth: 0 }}>
               <Phone size={15} /> Инженертэй холбогдох ({catalog.shop.phone})
             </a>
-            <Link href="/inquiry" className="btn btn-outline">
+            <Link href="/inquiry" className="btn btn-outline" style={{ flex: "1 1 160px", minWidth: 0 }}>
               Тохирох эсэх лавлах
             </Link>
           </div>
@@ -397,15 +389,10 @@ export function ProductDetailClient({ product }: { product: Product }) {
       </div>
 
       {/* 5 TECHNICAL TABS */}
-      <section style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
+      <section style={{ background: "var(--surface)", border: "1px solid var(--border)", minWidth: 0, overflow: "hidden" }}>
         <div
           role="tablist"
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            borderBottom: "2px solid var(--graphite)",
-            background: "var(--surface-subtle)",
-          }}
+          className="pdp-tabs-bar"
         >
           {(
             [
@@ -459,17 +446,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
           )}
 
           {activeTab === "specs" && (
-            <dl
-              style={{
-                margin: 0,
-                display: "grid",
-                gridTemplateColumns: "minmax(150px, 220px) 1fr",
-                rowGap: 10,
-                columnGap: 16,
-                fontSize: 13.5,
-                maxWidth: 720,
-              }}
-            >
+            <dl className="pdp-spec-dl">
               <dt style={{ color: "var(--muted)" }}>Каталогийн ID</dt>
               <dd className="font-mono" style={{ margin: 0 }}>#{product.id}</dd>
 

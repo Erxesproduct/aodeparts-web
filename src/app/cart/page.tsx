@@ -70,17 +70,10 @@ export default function CartPage() {
           {cart.map((item) => (
             <div
               key={`${item.productId}-${item.variantId || "base"}`}
-              style={{
-                background: "var(--surface)",
-                border: "1px solid var(--border)",
-                padding: 16,
-                display: "grid",
-                gridTemplateColumns: "92px minmax(0, 1fr) auto",
-                gap: 16,
-                alignItems: "center",
-              }}
+              className="cart-item-row"
             >
               <div
+                className="cart-item-thumb"
                 style={{
                   width: 92,
                   height: 82,
@@ -119,7 +112,7 @@ export default function CartPage() {
                 </div>
               </div>
 
-              <div style={{ display: "grid", gap: 8, justifyItems: "end" }}>
+              <div className="cart-item-price" style={{ display: "grid", gap: 8, justifyItems: "end" }}>
                 <strong style={{ fontSize: 17 }}>
                   {formatMnt(item.unitPrice * item.quantity)}
                 </strong>

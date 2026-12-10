@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ChevronDown,
   ChevronRight,
@@ -70,6 +70,7 @@ export function Header() {
   const { cartCount, wishlist, orders, setCartOpen } = useStore();
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
+  const megaOpenedAtRef = useRef(0);
   const [activeCatId, setActiveCatId] = useState<number>(221590);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -136,6 +137,7 @@ export function Header() {
             </a>
             <a
               href={`mailto:${catalog.shop.email}`}
+              className="top-micro-hide-xs"
               style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
             >
               <Mail size={12} color="var(--accent)" /> {catalog.shop.email}
@@ -149,10 +151,10 @@ export function Header() {
           </div>
 
           <div className="top-micro-links">
-            <Link href="/contact#branches" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+            <Link href="/contact#branches" className="top-micro-hide-xs" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
               <MapPin size={12} color="var(--accent)" /> Салбарууд (4)
             </Link>
-            <Link href="/delivery" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+            <Link href="/delivery" className="top-micro-hide-xs" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
               <Truck size={12} color="var(--accent)" /> Хүргэлт
             </Link>
             <Link href="/inquiry" style={{ color: "var(--accent)", fontWeight: 700 }}>
@@ -169,7 +171,7 @@ export function Header() {
       >
         <div className="container header-main-row">
           {/* Left: Mobile Trigger + Official AODE Logo */}
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
             <button
               type="button"
               className="icon-btn mobile-menu-btn"
@@ -339,8 +341,14 @@ export function Header() {
               <button
                 type="button"
                 className={`nav-link ${pathname.startsWith("/products") || megaOpen ? "active" : ""}`}
-                onMouseEnter={() => setMegaOpen(true)}
-                onClick={() => setMegaOpen((o) => !o)}
+                onMouseEnter={() => {
+                  if (!megaOpen) megaOpenedAtRef.current = Date.now();
+                  setMegaOpen(true);
+                }}
+                onClick={() => {
+                  if (megaOpen && Date.now() - megaOpenedAtRef.current < 350) return;
+                  setMegaOpen((o) => !o);
+                }}
               >
                 СЭЛБЭГ <ChevronDown size={14} />
               </button>

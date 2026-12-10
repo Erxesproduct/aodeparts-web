@@ -24,20 +24,21 @@ export function CompareTray() {
 
   return (
     <>
-      {/* Floating compact bar at bottom right */}
+      {/* Floating compact bar */}
       <div
         style={{
           position: "fixed",
-          right: 20,
-          bottom: 20,
+          right: 14,
+          bottom: 74,
           zIndex: 70,
+          maxWidth: "calc(100vw - 28px)",
           background: "var(--graphite)",
           color: "#FFFFFF",
           border: "1.5px solid var(--accent)",
-          padding: "10px 16px",
+          padding: "9px 14px",
           display: "flex",
           alignItems: "center",
-          gap: 12,
+          gap: 10,
           boxShadow: "0 14px 32px rgba(17,20,24,0.28)",
         }}
       >
